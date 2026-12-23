@@ -1,0 +1,656 @@
+:root {
+    --blue-primary: #1769aa;
+    --blue-dark: #123d66;
+    --blue-light: #dceefc;
+    --blue-background: #eef7ff;
+    --white: #ffffff;
+    --text: #243746;
+    --border: #c8dced;
+    --shadow: 0 8px 20px rgba(18, 61, 102, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--blue-background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.top-bar {
+    background: var(--blue-primary);
+    color: var(--white);
+}
+
+.top-bar__content,
+.page-content {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.top-bar__content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand__name {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.brand__area {
+    font-size: 0.9rem;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.user-menu a {
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.user-menu a:hover,
+.user-menu a:focus-visible {
+    text-decoration: underline;
+}
+
+.logout-button {
+    min-height: auto;
+    padding: 7px 12px;
+    background: transparent;
+    color: var(--white);
+    border-color: var(--white);
+    font-size: 0.9rem;
+}
+
+.logout-button:hover,
+.logout-button:focus-visible {
+    background: var(--blue-dark);
+    border-color: var(--white);
+}
+
+.photo-placeholder {
+    background: var(--blue-light);
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    border-radius: 50%;
+}
+
+.user-menu__photo {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+}
+
+.page-content {
+    flex: 1 0 auto;
+    padding: 38px 0 32px;
+}
+
+.page-heading {
+    margin-bottom: 24px;
+}
+
+.page-heading h1,
+.card h2 {
+    color: var(--blue-dark);
+}
+
+.page-heading h1 {
+    margin: 0 0 4px;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.page-heading p {
+    margin: 0;
+}
+
+.card {
+    margin-bottom: 24px;
+    padding: 24px;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.card__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.card h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+button {
+    min-height: 42px;
+    padding: 9px 15px;
+    background: var(--blue-primary);
+    color: var(--white);
+    border: 1px solid var(--blue-primary);
+    border-radius: 6px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+button:hover,
+button:focus-visible {
+    background: var(--blue-dark);
+    border-color: var(--blue-dark);
+}
+
+button:focus-visible,
+.user-menu a:focus-visible {
+    outline: 3px solid #f7c948;
+    outline-offset: 3px;
+}
+
+.card__heading a,
+td a {
+    color: var(--blue-primary);
+    font-weight: 700;
+}
+
+td form {
+    display: inline-block;
+    margin-left: 12px;
+}
+
+.table-actions {
+    white-space: nowrap;
+}
+
+.knowledge-card th:last-child,
+.knowledge-card td:last-child {
+    width: 135px;
+}
+
+td form button {
+    min-height: auto;
+    padding: 0;
+    background: transparent;
+    color: var(--blue-primary);
+    border: 0;
+    text-decoration: underline;
+}
+
+td a:hover,
+td a:focus-visible,
+td form button:hover,
+td form button:focus-visible {
+    background: transparent;
+    box-shadow: none;
+    color: var(--blue-primary);
+}
+
+.pdf-button,
+.photo-button {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 9px 15px;
+    background: var(--blue-primary);
+    color: var(--white);
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.photo-button,
+.profile-photo form button {
+    width: 130px;
+    min-height: 36px;
+    padding: 8px;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.profile-photo form {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.profile-photo .photo-button,
+.profile-photo .photo-button:hover,
+.profile-photo .photo-button:focus-visible {
+    color: var(--white);
+}
+
+.pdf-button:hover,
+.photo-button:hover {
+    background: var(--blue-dark);
+}
+
+.profile-photo__image {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 10px;
+    border: 2px solid var(--blue-primary);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-photo input[type="file"] {
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    position: absolute;
+}
+
+.profile-photo form button {
+    margin-top: 8px;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.card .form-actions button[type="submit"],
+.cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    margin-top: 0;
+    padding: 9px 15px;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cancel-button {
+    background: var(--white);
+    color: var(--blue-dark);
+    border: 1px solid var(--blue-primary);
+}
+
+.cancel-button:hover,
+.cancel-button:focus-visible {
+    background: var(--blue-light);
+}
+
+.breadcrumbs {
+    margin-bottom: 16px;
+    color: var(--blue-dark);
+    font-size: 0.9rem;
+}
+
+.breadcrumbs a {
+    color: var(--blue-primary);
+    font-weight: 700;
+}
+
+.breadcrumbs span {
+    margin-left: 8px;
+}
+
+.card form label {
+    display: block;
+    margin: 14px 0 6px;
+    color: var(--blue-dark);
+    font-weight: 700;
+}
+
+.form-help {
+    color: var(--blue-dark);
+    font-size: 0.8em;
+    font-weight: 400;
+}
+
+.card form input,
+.card form textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+}
+
+.card form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.card form button[type="submit"] {
+    margin-top: 20px;
+}
+
+.button--secondary {
+    background: var(--white);
+    color: var(--blue-dark);
+    border-color: var(--blue-primary);
+}
+
+.button--secondary:hover,
+.button--secondary:focus-visible {
+    background: var(--blue-light);
+}
+
+.personal-details__content {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: center;
+    gap: 28px;
+}
+
+.profile-photo {
+    margin: 0;
+    text-align: center;
+}
+
+.profile-photo__placeholder {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 10px;
+    border-color: var(--blue-primary);
+}
+
+.profile-photo figcaption {
+    color: var(--blue-dark);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.table-container {
+    width: 100%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th,
+td {
+    padding: 11px 12px;
+    overflow-wrap: anywhere;
+    text-align: left;
+    vertical-align: top;
+    word-break: break-word;
+}
+
+thead th {
+    background: var(--blue-light);
+    color: var(--blue-dark);
+    font-weight: 700;
+}
+
+tbody tr:not(:last-child) th,
+tbody tr:not(:last-child) td {
+    border-bottom: 1px solid var(--border);
+}
+
+tbody th {
+    width: 34%;
+    color: var(--blue-dark);
+}
+
+.knowledge-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.knowledge-grid .card {
+    margin-bottom: 0;
+}
+
+.knowledge-card .card__heading {
+    align-items: flex-start;
+    flex-direction: column;
+}
+
+.knowledge-card .card__heading button {
+    width: 100%;
+}
+
+.page-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.page-footer {
+    margin-top: auto;
+    padding: 20px;
+    background: var(--blue-dark);
+    color: var(--white);
+    text-align: center;
+}
+
+.knowledge-card table {
+    table-layout: auto;
+}
+
+.knowledge-card th,
+.knowledge-card td {
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.knowledge-card th:last-child,
+.knowledge-card td:last-child {
+    width: 120px;
+    white-space: nowrap;
+}
+
+.upload-error {
+    margin: 8px 0;
+    color: #8b1d28;
+    font-size: 0.85rem;
+}
+
+.page-footer p {
+    margin: 0;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .knowledge-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .top-bar__content,
+    .page-content {
+        width: min(100% - 28px, 1180px);
+    }
+
+    .top-bar__content,
+    .card__heading,
+    .page-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .top-bar__content {
+        padding: 14px 0;
+    }
+
+    .user-menu {
+        justify-content: space-between;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .personal-details__content,
+    .knowledge-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .personal-details__content {
+        gap: 18px;
+    }
+
+    .page-actions button {
+        width: 100%;
+    }
+
+    th,
+    td {
+        padding: 9px 7px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Estilos aplicados solo a la copia temporal usada para descargar el PDF. */
+.pdf-export {
+    width: 718px;
+    margin: 0;
+    padding: 0;
+    background: var(--white);
+    color: #1f2933;
+    font-size: 10px;
+    line-height: 1.3;
+    transform: none;
+    overflow: visible;
+}
+
+.pdf-export__title {
+    margin: 0 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--blue-primary);
+}
+
+.pdf-export__title h1 {
+    margin: 0;
+    color: var(--blue-dark);
+    font-size: 20px;
+}
+
+.pdf-export .card {
+    margin: 0 0 7px;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.pdf-export .card__heading {
+    display: block;
+    margin: 0 0 3px;
+}
+
+.pdf-export .card h2 {
+    margin: 0;
+    color: var(--blue-dark);
+    font-size: 13px;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+
+.pdf-export .knowledge-grid {
+    display: block;
+    margin: 0;
+}
+
+.pdf-export .knowledge-grid .card {
+    margin-bottom: 7px;
+}
+
+.pdf-export .personal-details__content {
+    grid-template-columns: minmax(0, 1fr) 104px;
+    align-items: start;
+    gap: 14px;
+}
+
+.pdf-export .profile-photo {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    text-align: right;
+}
+
+.pdf-export .profile-photo__image {
+    width: 92px;
+    height: 92px;
+    margin: 0;
+    border: 1px solid var(--blue-primary);
+}
+
+.pdf-export .table-container {
+    min-width: 0;
+}
+
+.pdf-export table {
+    break-before: avoid;
+    page-break-before: avoid;
+    table-layout: fixed;
+    background: var(--white);
+}
+
+.pdf-export th,
+.pdf-export td {
+    padding: 3px 4px;
+    overflow-wrap: break-word;
+    word-break: normal;
+    border: 0.5px solid #b9cddd;
+    font-size: 10px;
+    vertical-align: top;
+}
+
+.pdf-export .pdf-table-dates th:nth-child(3),
+.pdf-export .pdf-table-dates td:nth-child(3),
+.pdf-export .pdf-table-dates th:nth-child(4),
+.pdf-export .pdf-table-dates td:nth-child(4) {
+    width: 9%;
+    white-space: nowrap;
+}
+
+.pdf-export thead th,
+.pdf-export tbody th {
+    background: var(--blue-light);
+    color: var(--blue-dark);
+}
+
+.pdf-export tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.pdf-export tbody tr:not(:last-child) th,
+.pdf-export tbody tr:not(:last-child) td {
+    border-bottom: 0.5px solid #b9cddd;
+}
